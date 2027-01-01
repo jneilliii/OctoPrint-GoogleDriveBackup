@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "Google-Drive-Backup"
-version = "0.1.5"
+version = "0.1.6"
 description = "This plugin will automatically save a copy of your OctoPrint backup to Google Drive upon completion."
 authors = [
     { name = "jneilliii", email = "jneilliii+github@gmail.com" },

@@ -101,13 +101,7 @@ $(function() {
                 } else {
                     self.client_secret_alert('');
                 }
-                $.ajax({
-                    url: API_BASEURL + "plugin/googledrivebackup",
-                    type: "POST",
-                    dataType: "json",
-                    data: JSON.stringify({command: "gen_secret", json_data: json_data}),
-                    contentType: "application/json; charset=UTF-8"
-                }).done(function(data){
+                OctoPrint.simpleApiCommand("googledrivebackup", "gen_secret", {json_data: json_data}).done(function(data){
                     if(data.cert_saved){
                         self.cert_saved(true);
                         self.auth_url(data.url);
@@ -123,13 +117,7 @@ $(function() {
         self.authorizeCertFile = function(){
             if(self.auth_code() === '') return;
             self.authorizing(true);
-            $.ajax({
-                url: API_BASEURL + "plugin/googledrivebackup",
-                type: "POST",
-                dataType: "json",
-                data: JSON.stringify({command: "authorize", auth_code: self.auth_code()}),
-                contentType: "application/json; charset=UTF-8"
-            }).done(function(data){
+            OctoPrint.simpleApiCommand("googledrivebackup", "authorize", {auth_code: self.auth_code()}).done(function(data){
                 if(data.authorized){
                     self.cert_authorized(true);
                     self.authorizing(false);

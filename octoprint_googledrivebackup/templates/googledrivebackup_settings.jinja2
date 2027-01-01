@@ -11,6 +11,7 @@
                 </span>
                 <span class="add-on" data-bind="text: cert_file_name"></span>
             </div>
+            <!-- SEC-XSS-0003 rule broken below, links to docs are dynamically generated, better way? -->
             <div class="alert alert-error" data-bind="visible: client_secret_alert().length > 0, html: client_secret_alert"></div>
         </div>
     </div>
